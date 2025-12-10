@@ -2,6 +2,7 @@ package org.ies.tierno.repositorys;
 
 import org.ies.tierno.models.Vuelo;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jdbc.repository.query.Query;
 import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.data.repository.query.Param;
@@ -13,10 +14,12 @@ public interface VueloRepository extends PagingAndSortingRepository<Vuelo, Integ
 
 
     //Dado un origen, un destino y una fecha, devuelve los vuelos con ese origen y destino cuya fecha de salida sea posteriores a la fecha del tercer parámetro. Devuelve el resultado paginado
-    Page<Vuelo> findByOrigenAndDestinoAndFecha_salidaAfter(String origen, String destino, LocalDateTime fecha_salida);
+    Page<Vuelo> findByOrigenAndDestinoAndFechaSalidaAfter(String origen, String destino, LocalDateTime fecha_salida, Pageable pageable);
+
 
     //Dado un origen, devuelve los 10 vuelos más antiguos con ese origen
-    List<Vuelo> findByOrigenOrderByFecha_salidaDesc(String origen);
+    List<Vuelo> findTop10ByOrigenOrderByFechaSalidaAsc(String origen);
+
 
     //Dado un nif, devuelve todos los vuelos en los que es pasajero este cliente
     @Query("""
@@ -28,6 +31,7 @@ public interface VueloRepository extends PagingAndSortingRepository<Vuelo, Integ
                           WHERE c.id = :nif)
             """)
     List<Vuelo> findByNif(@Param("nif") String nif);
+
 
     //Elimina los vuelos que no tienen pasajeros.
     @Query("""
