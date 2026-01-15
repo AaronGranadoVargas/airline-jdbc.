@@ -11,8 +11,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 //Inicia la aplicación Spring
@@ -57,16 +55,8 @@ public class Main {
         log.info("Estado: ");
         String estadoVuelo = SC.nextLine();
 
-        Vuelo vuelo = new Vuelo();
-        vuelo.setCodigo(codigoVuelo);
-        vuelo.setOrigen(origenVuelo);
-        vuelo.setDestino(destinoVuelo);
-        vuelo.setFecha_salida(fechaSalida);
-        vuelo.setFecha_llegada(fechaLlegada);
-        vuelo.setEstado(estadoVuelo);
+        Vuelo vuelo = new Vuelo(codigoVuelo, origenVuelo, destinoVuelo, fechaSalida, fechaLlegada, estadoVuelo);
 
         Vuelo guardado = vueloRepository.save(vuelo);
-
-        //Aqui seria mejor un metodo para cuando se quiera guardar mas de 1 vuelo, creo yo vaya
     }
 }
